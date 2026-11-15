@@ -145,7 +145,7 @@ async def export_executor() -> None:
     """Sweep the live sandbox Workspace back to the host **mid-session**, leaving it alive (ADR-0012 §5,8).
 
     The mid-session ``/ship`` hook: awaits a duck-typed async ``export`` when present (docker =
-    bind-mount no-op; modal = tar sweep to the host ``.decode/sandbox``). Unlike
+    bind-mount no-op; modal = tar sweep to the host ``.nail/sandbox``). Unlike
     :func:`close_executor` it neither resets the memo nor destroys the sandbox; safe no-op in
     ``none`` mode and when nothing was ever selected.
     """

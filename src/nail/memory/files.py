@@ -1,7 +1,7 @@
 """Discover the project memory files to inject into the prompt (ADR-0002 §8).
 
 ``AGENTS.md`` is walked from ``cwd`` up to the filesystem root (inclusive); ``MEMORY.md`` is
-the single harness file ``cwd/.decode/MEMORY.md``, not walked. ``CLAUDE.md`` is skipped — it
+the single harness file ``cwd/.nail/MEMORY.md``, not walked. ``CLAUDE.md`` is skipped — it
 is the Claude-Code shim that just imports ``AGENTS.md``. Ordering: root-most first, cwd-most
 last, harness ``MEMORY.md`` last of all, so the most specific file has the final word
 ("nearest config wins"). Pure and sync — only file metadata is checked; reading is the
@@ -23,12 +23,12 @@ MEMORY_FILENAMES: tuple[str, ...] = (_AGENTS_FILENAME, _MEMORY_FILENAME)
 
 
 def harness_memory_path(cwd: Path) -> Path:
-    """The single harness ``MEMORY.md`` path: ``cwd/.decode/MEMORY.md`` (via ``settings.decode_dir``)."""
+    """The single harness ``MEMORY.md`` path: ``cwd/.nail/MEMORY.md`` (via ``settings.decode_dir``)."""
     return cwd / settings.decode_dir / _MEMORY_FILENAME
 
 
 def discover_memory_files(cwd: Path) -> list[Path]:
-    """Collect ancestor ``AGENTS.md`` files (root-most first) + ``cwd/.decode/MEMORY.md`` last.
+    """Collect ancestor ``AGENTS.md`` files (root-most first) + ``cwd/.nail/MEMORY.md`` last.
 
     Only files that exist are returned; empty list when none do.
     """

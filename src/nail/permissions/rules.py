@@ -3,7 +3,7 @@
 A Permission Rule is ``Tool(pattern)`` or a bare ``Tool``, globbed (:mod:`fnmatch`) against a
 per-kind **subject**: ``bash`` → the command, file tools → the path, ``web_fetch`` → the url,
 everything else → the tool name. A bare rule matches any call of that tool. Rules load from the
-optional ``.decode/settings.json`` (missing/malformed files are non-fatal); the agent catalog
+optional ``.nail/settings.json`` (missing/malformed files are non-fatal); the agent catalog
 reuses the same :class:`RuleSet`. This module is policy data only — the gate owns precedence.
 """
 

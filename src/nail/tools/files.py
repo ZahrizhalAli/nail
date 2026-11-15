@@ -780,7 +780,7 @@ def _atomic_write_bytes(target: Path, data: bytes) -> None:
     the temp file shares ``target``'s directory so the rename stays on one filesystem
     (``os.replace`` is atomic only within a filesystem).
     """
-    fd, tmp_name = tempfile.mkstemp(dir=target.parent, prefix=".decode-write-")
+    fd, tmp_name = tempfile.mkstemp(dir=target.parent, prefix=".nail-write-")
     tmp_path = Path(tmp_name)
     try:
         with os.fdopen(fd, "wb") as handle:

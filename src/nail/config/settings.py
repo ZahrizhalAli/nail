@@ -184,20 +184,20 @@ class Settings(BaseSettings):
     # pure drop-oldest.
     memory_compression_enabled: bool = True
 
-    # --- Harness artifacts: everything decode writes lives under <cwd>/.decode. ---
-    decode_dir: Path = Path(".decode")
+    # --- Harness artifacts: everything decode writes lives under <cwd>/.nail. ---
+    decode_dir: Path = Path(".nail")
 
     # --- Persistence: JSONL session log ---
-    sessions_dir: Path = Path(".decode/sessions")
+    sessions_dir: Path = Path(".nail/sessions")
 
     # --- Permissions: optional {"permissions": {"allow": [...], "deny": [...]}} rules file. ---
     # Missing/malformed is non-fatal (the gate falls back to mode-only).
-    permissions_file: Path = Path(".decode/settings.json")
+    permissions_file: Path = Path(".nail/settings.json")
 
     # --- Skills: project-local skills directory (ADR-0004 §3) ---
     # ``<name>/SKILL.md`` directories keyed by frontmatter ``name`` (directory name cosmetic); a
     # same-``name`` directory overrides a built-in skill. Missing dir → built-ins only.
-    skills_dir: Path = Path(".decode/skills")
+    skills_dir: Path = Path(".nail/skills")
 
     # --- LSP / code intelligence (ADR-0007) ---
     # ``lsp_enabled`` master-gates the WHOLE feature (the ``lsp`` tool, the Diagnostics Enricher, any
@@ -263,7 +263,7 @@ class Settings(BaseSettings):
     # The HOST directory bind-mounted at the docker Worker's ``/workspace`` — it IS the isolated
     # Workspace. File tools operate on it THROUGH the backend seam, never on the host repo tree;
     # skills are seeded in host-side by ``seed_skills``, not mounted.
-    sandbox_workspace_dir: Path = Path(".decode/sandbox")
+    sandbox_workspace_dir: Path = Path(".nail/sandbox")
     # The repo cloned host-side into the Workspace at launch (URL or local path, ambient git creds);
     # empty → an empty Workspace. ``--repo`` overrides it; consumed only in a sandbox mode (ADR-0012 §3).
     sandbox_repo: str = ""

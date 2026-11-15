@@ -2,7 +2,7 @@
 
 ``init_logger()`` is called at module level in every entrypoint **before any other project
 import**, so even third-party import-time log lines use the project formatter. INFO+ goes to a
-file under the nearest ``.decode/`` at or above the cwd (``<harness home>/.decode/logs/decode.log``),
+file under the nearest ``.nail/`` at or above the cwd (``<harness home>/.nail/logs/nail.log``),
 never the terminal — the REPL is the user surface.
 Config comes from env vars, not ``nail.config.settings`` (importing settings would run project
 code before logging is configured): ``LOG_LEVEL`` sets the root level; ``DECODE_LOG_FILE``
@@ -19,20 +19,20 @@ from pathlib import Path
 _INITIALIZED = False
 
 # The Harness Home directory name, and the log file inside it; overridable via ``DECODE_LOG_FILE``.
-_HARNESS_HOME_DIR = ".decode"
-_LOG_FILE_RELATIVE = Path("logs") / "decode.log"
+_HARNESS_HOME_DIR = ".nail"
+_LOG_FILE_RELATIVE = Path("logs") / "nail.log"
 
 
 def _default_log_file() -> Path:
-    """``<harness home>/.decode/logs/decode.log`` — the NEAREST existing ``.decode``, walking up.
+    """``<harness home>/.nail/logs/nail.log`` — the NEAREST existing ``.nail``, walking up.
 
-    Not simply ``./.decode/logs/…``: a relative path is resolved against whatever cwd the process
+    Not simply ``./.nail/logs/…``: a relative path is resolved against whatever cwd the process
     happens to have, and decode processes do start below the project root — the skill outputs
-    default sends work-product to ``.decode/outputs/``, so a script run from there minted a nested
-    ``.decode/outputs/.decode/logs/decode.log`` instead of appending to the project's one log.
+    default sends work-product to ``.nail/outputs/``, so a script run from there minted a nested
+    ``.nail/outputs/.nail/logs/nail.log`` instead of appending to the project's one log.
     Walking up anchors the log to the same Harness Home the rest of the harness artifacts use.
 
-    Falls back to ``./.decode`` when no ancestor has one — the first run in a fresh project, which
+    Falls back to ``./.nail`` when no ancestor has one — the first run in a fresh project, which
     is exactly where creating it IS correct.
     """
     cwd = Path.cwd()

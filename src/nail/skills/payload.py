@@ -6,7 +6,7 @@ A skill that ships resources gets a manifest enumerating every bundled file with
 cwd-relative path — paths that resolve for the host-side ``read`` tool and, byte-identically,
 for ``bash`` inside a sandbox; the walk happens at dispatch time, only over the skill's own
 directory. Every payload ends with the standing **outputs default**: new work-product files land
-under ``.decode/outputs/`` (gitignored — ``.decode/*`` minus ``skills/``) unless the user named
+under ``.nail/outputs/`` (gitignored — ``.nail/*`` minus ``skills/``) unless the user named
 a destination, so a skill run never litters the project tree.
 """
 
@@ -20,8 +20,8 @@ from nail.entities.skill_def import SkillDef
 __all__ = ["OUTPUTS_DIR", "format_skill_payload"]
 
 # The default home for files a skill produces, relative to the working directory. Inside
-# ``.decode/`` so it is gitignored alongside the other runtime state (only ``skills/`` is tracked).
-OUTPUTS_DIR = ".decode/outputs"
+# ``.nail/`` so it is gitignored alongside the other runtime state (only ``skills/`` is tracked).
+OUTPUTS_DIR = ".nail/outputs"
 
 # The standing convention appended to EVERY payload. "New files" on purpose: edits a skill makes
 # to existing project files stay in place — only fresh artifacts default into the outputs dir.

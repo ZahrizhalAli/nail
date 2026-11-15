@@ -148,9 +148,9 @@ activemq-data/
 *.sage.py
 
 # decode runtime state: JSONL session logs (--resume) and local persistence (ADR-0002 §9).
-# Authored project skills (.decode/skills/) ARE source — track them; everything else stays ignored.
-.decode/*
-!.decode/skills/
+# Authored project skills (.nail/skills/) ARE source — track them; everything else stays ignored.
+.nail/*
+!.nail/skills/
 
 # Environments
 .env

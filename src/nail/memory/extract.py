@@ -2,7 +2,7 @@
 
 On session end one cheap LLM call (:func:`summarize_session`) compresses the conversation into
 a single sentence, which :func:`append_session_summary` appends (dated) to
-``cwd/.decode/MEMORY.md`` and trims to the configured caps; the next session injects it back
+``cwd/.nail/MEMORY.md`` and trims to the configured caps; the next session injects it back
 via :func:`nail.memory.service.assemble_memory`. :func:`compress_memory_file` is the second
 level (ADR-0006 §8): at the line cap one LLM call dedupes the bullets, drop-oldest remaining
 the guaranteed fallback. :func:`extract_on_exit` orchestrates on shutdown, fully non-fatal.
@@ -87,9 +87,9 @@ async def summarize_session(
 
 
 def append_session_summary(cwd: Path, summary: str, *, now: datetime) -> None:
-    """Append a dated ``- YYYY-MM-DD: …`` bullet to ``cwd/.decode/MEMORY.md`` and trim to the caps.
+    """Append a dated ``- YYYY-MM-DD: …`` bullet to ``cwd/.nail/MEMORY.md`` and trim to the caps.
 
-    The file (and its ``.decode/`` parent) is created if absent; trimming keeps the
+    The file (and its ``.nail/`` parent) is created if absent; trimming keeps the
     most-recent lines within ``settings.memory_max_lines`` / ``settings.memory_max_bytes``.
     ``now`` is injected and must be timezone-aware UTC — naive is rejected (ADR-0002 §8).
     """

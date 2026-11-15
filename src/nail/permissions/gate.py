@@ -1,7 +1,7 @@
 """The permission gate: the allow/ask/deny **policy** object (ADR-0003 §1,3,4).
 
 :meth:`PermissionGate.check` evaluates, in precedence order, deny rule → allow rule → mode
-decision → ask. Two rule sources — the user ``.decode/settings.json`` set and the active agent's
+decision → ask. Two rule sources — the user ``.nail/settings.json`` set and the active agent's
 catalog set — are evaluated as a union: every source's deny list is walked before any allow list,
 so a deny from either source beats an allow from either. The gate is policy only: it never
 prompts; an ``ASK`` is resolved by the TUI resolver on ``AgentDeps``.
